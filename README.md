@@ -14,8 +14,8 @@ Requirements: Node.js 20.9 or newer and a Neon Postgres database.
 
 2. Copy `.env.example` to `.env.local` and fill in the values. Keep `.env.local` private and out of source control.
 
-   - `DATABASE_URL`: Neon pooled connection string for the app, with SSL enabled (`sslmode=require`).
-   - `DATABASE_URL_UNPOOLED`: Neon direct connection string for schema migrations, also with SSL enabled.
+   - `DATABASE_URL`: Neon pooled connection string for the app, with certificate and hostname verification (`sslmode=verify-full`).
+   - `DATABASE_URL_UNPOOLED`: Neon direct connection string for schema migrations, also with `sslmode=verify-full`.
    - `NEXT_PUBLIC_SITE_URL`: canonical public origin (use `http://localhost:3000` locally and your HTTPS domain in production).
    - `CASHIER_PATH`: private path for the cashier sign-in page, including its leading slash.
    - `CASHIER_PIN`: four-digit cashier sign-in PIN.
@@ -34,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000) for the restaurant site. Ope
 
 Guests can enroll at `/stamp/card` with a phone number, four-digit PIN, and optional name. Phone numbers are normalized to Indian E.164 format. An existing account can set a PIN only if it does not already have one. Points balance and transaction history are available by phone lookup; guests cannot earn or redeem points themselves.
 
-At the counter, the cashier can award points from a bill or redeem points after verifying the guest's PIN. The default earn rate is 10% of the bill, rounded to the nearest whole point; one point is worth ₹1. Five incorrect redemption PIN attempts trigger a 15-minute lock. Guests can request a PIN reset code through WhatsApp when the Meta credentials and approved authentication template are configured.
+At the counter, the cashier can award points from a bill or redeem points after verifying the guest's PIN. The default earn rate is 5% of the bill, rounded to the nearest whole point; one point is worth ₹1. Five incorrect redemption PIN attempts trigger a 15-minute lock. Guests can request a PIN reset code through WhatsApp when the Meta credentials and approved authentication template are configured.
 
 Legacy stamp-card records remain preserved as read-only history. Any completed physical reward is verified and provided at the counter.
 

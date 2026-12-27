@@ -85,11 +85,11 @@ function RewardsCard({ result }: { result: CardResult }) {
   return <div className="rewards-result" role="status">
     <article className="rewards-card">
       <div className="ledger-topline"><span>VILLAGE TABLE SERIES</span><span className="card-status">REWARDS MEMBER</span></div>
-      <div className="ledger-masthead"><span className="hotel-small">HOTEL</span><h2>RAMBABU</h2></div>
+      <div className="ledger-masthead"><img className="ledger-portrait" src="/assets/rambabu-portrait.png" alt="Hotel Rambabu portrait" /><span className="hotel-small">HOTEL</span><h2>RAMBABU</h2></div>
       <p className="ledger-quote">SEE YOU AGAIN.</p>
       <div className="points-balance"><span>YOUR POINTS BALANCE</span><strong>{guest.points_balance.toLocaleString("en-IN")}</strong><small>₹{guest.points_balance.toLocaleString("en-IN")} reward value</small></div>
       <p className="guest-details">{guest.name || "Rambabu Guest"}<span>|</span>{guest.phone_e164}</p>
-      <p className="physical-reward-note">Earn 10% of your bill as points. Redeem in person at the counter with your PIN.</p>
+      <p className="physical-reward-note">Earn 5% of your bill as points. Redeem in person at the counter with your PIN.</p>
     </article>
     <div className="points-history"><h4>RECENT POINTS HISTORY</h4>{history.length ? history.slice(0, 6).map((entry) => <div className="points-history-row" key={entry.id}><div><strong>{entry.type === "EARN" ? "Points earned" : entry.type === "REDEEM" ? "Redeemed at counter" : "Balance adjustment"}</strong><small>{entry.note || (entry.bill_amount_inr ? `Bill ₹${entry.bill_amount_inr}` : "Rewards activity")} · {new Date(entry.created_at).toLocaleDateString("en-IN")}</small></div><b className={entry.points_delta >= 0 ? "positive" : "negative"}>{entry.points_delta > 0 ? "+" : ""}{entry.points_delta}</b></div>) : <p>No points activity yet.</p>}</div>
     {legacyCards.length > 0 && <div className="points-history legacy-card-history"><h4>PAST VISIT CARDS · READ ONLY</h4>{legacyCards.map((card) => <div className="points-history-row" key={card.card_number}><div><strong>Collector card #{card.card_number} · {card.stamps_count}/10</strong><small>{card.status === "completed" ? "Present this completed card at the counter for your in-person reward." : "Previous visit history is preserved."}</small></div><b className={card.status === "completed" ? "positive" : ""}>{card.status === "completed" ? "COMPLETE" : "HISTORY"}</b></div>)}</div>}

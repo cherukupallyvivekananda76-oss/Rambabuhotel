@@ -35,9 +35,9 @@ export function MenuSection() {
       <MenuMeal id="breakfast" label="Breakfast / Tiffin Menu" sublabel="RAMBABU TIFFIN CENTER" items={menu.breakfast} active={active === "breakfast"} onChoose={() => goTo("breakfast")} onNext={() => goTo("lunch")} />
       <div className="meal-sequence">
         <span>MEAL 01 OF 02</span>
-        <button className="button button-gold" onClick={() => goTo("lunch")}>Next: Lunch →</button>
+        <button className="button button-gold" onClick={() => goTo("lunch")}>Next: Lunch / Dinner →</button>
       </div>
-      <MenuMeal id="lunch" label="Lunch / Afternoon Menu" sublabel="AFTERNOON SERVICE" items={menu.lunch} active={active === "lunch"} onChoose={() => goTo("breakfast")} onNext={() => goTo("lunch")} />
+      <MenuMeal id="lunch" label="Lunch / Afternoon / Dinner Menu" sublabel="AFTERNOON / DINNER SERVICE" items={menu.lunch} active={active === "lunch"} onChoose={() => goTo("breakfast")} onNext={() => goTo("lunch")} />
       <div className="meal-sequence meal-sequence-end">
         <span>MEAL 02 OF 02</span>
         <a className="button button-gold" href="#collector-card">Get a rewards card ↓</a>
@@ -51,7 +51,7 @@ function MenuMeal({ id, label, sublabel, items, active, onChoose, onNext }: { id
     <section className="meal" id={id} aria-labelledby={`${id}-title`}>
       <div className="meal-tabs" aria-label="Menu progression">
         <button className={id === "breakfast" && active ? "active" : ""} onClick={onChoose}>01&nbsp; Breakfast</button>
-        <button className={id === "lunch" && active ? "active" : ""} onClick={onNext}>02&nbsp; Lunch</button>
+        <button className={id === "lunch" && active ? "active" : ""} onClick={onNext}>02&nbsp; Lunch / Dinner</button>
       </div>
       <div className="meal-heading">
         <div><p className="eyebrow">{sublabel}</p><h3 id={`${id}-title`}>{label}</h3></div>

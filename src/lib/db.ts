@@ -9,8 +9,10 @@ declare global {
 export function getPool(): Pool {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
   if (!globalThis.rambabuPgPool) {
+    const connectionUrl = new URL(process.env.DATABASE_URL);
+    connectionUrl.searchParams.set("sslmode", "verify-full");
     globalThis.rambabuPgPool = new Pool({
-      connectionString: process.env.DATABASE_URL,
+      connectionString: connectionUrl.toString(),
       ssl: { rejectUnauthorized: true },
       max: 10,
       idleTimeoutMillis: 30_000,

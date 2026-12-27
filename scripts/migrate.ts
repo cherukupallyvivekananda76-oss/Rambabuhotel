@@ -7,6 +7,8 @@ async function main() {
   loadEnvConfig(process.cwd());
   const connectionString = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL_UNPOOLED or DATABASE_URL is not configured");
+  const connectionUrl = new URL(connectionString);
+  connectionUrl.searchParams.set("sslmode", "verify-full");
 
   const migrationDir = resolve(process.cwd(), "db/migrations");
   const migrations = (await readdir(migrationDir))
@@ -14,7 +16,7 @@ async function main() {
     .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   if (!migrations.length) throw new Error("No SQL migrations were found");
   const pool = new Pool({
-    connectionString,
+    connectionString: connectionUrl.toString(),
     ssl: { rejectUnauthorized: true },
     max: 1,
     connectionTimeoutMillis: 10_000,

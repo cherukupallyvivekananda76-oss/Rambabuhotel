@@ -20,15 +20,15 @@ const restaurantJsonLd = {
   name: "Hotel Rambabu",
   url: siteUrl,
   image: `${siteUrl}/assets/hotel-verandah.png`,
-  telephone: "+918985535336",
+  telephone: "+917032866036",
   servesCuisine: ["South Indian"],
   priceRange: "₹10–₹140",
   hasMenu: {
     "@type": "Menu",
     name: "Hotel Rambabu Menu",
-    hasMenuSection: [asMenuSection("Breakfast / Tiffin", menu.breakfast), asMenuSection("Lunch / Afternoon", menu.lunch)],
+    hasMenuSection: [asMenuSection("Breakfast / Tiffin", menu.breakfast), asMenuSection("Lunch / Afternoon / Dinner", menu.lunch)],
   },
-  contactPoint: { "@type": "ContactPoint", telephone: "+918985535336", contactType: "WhatsApp" },
+  contactPoint: { "@type": "ContactPoint", telephone: "+917032866036", contactType: "WhatsApp" },
 };
 
 export default function HomePage() {
@@ -43,12 +43,15 @@ export default function HomePage() {
         <div className="hero-photo">
           <div className="hero-message">
             <p className="eyebrow">✦&nbsp; A TABLE AT TWILIGHT</p>
-            <h1><span>HOTEL</span>RAMBABU</h1>
-            <p>South Indian cooking, served on a banana leaf. Come for a meal, stay for the warmth.</p>
+            <h1 className="telugu-hero-title">
+              <img className="hero-portrait" src="/assets/rambabu-portrait-cutout.webp" alt="" width={640} height={603} />
+              <img className="hero-lettering" src="/assets/rambabu-lettering.webp" alt="రాంబాబు హోటల్" width={900} height={338} />
+            </h1>
+            <p lang="te" className="telugu-welcome">కడుపు నిండా భోజనం, మనసు నిండా ఆనందం.</p>
             <div className="hero-actions"><a className="button button-gold" href="#menu">Explore the menu ↓</a><a className="button button-outline" href="#collector-card">Get a rewards card</a></div>
           </div>
         </div>
-        <div className="hero-caption"><span>SOUTH INDIAN KITCHEN</span><span>BREAKFAST&nbsp; / &nbsp;LUNCH</span></div>
+        <div className="hero-caption"><span>SOUTH INDIAN KITCHEN</span><span>BREAKFAST&nbsp; / &nbsp;LUNCH / DINNER</span></div>
       </section>
       <MenuSection />
       <section className="collector-section" id="collector-card">
@@ -66,8 +69,8 @@ export default function HomePage() {
     </main>
     <footer className="site-footer">
       <div className="footer-brand"><span>HOTEL</span><strong>RAMBABU</strong><p>South Indian village kitchen<br />Dine-in &amp; takeaway</p></div>
-      <div className="footer-contact"><p className="eyebrow">CONTACT</p><a href="https://wa.me/918985535336" target="_blank" rel="noreferrer">WhatsApp&nbsp; +91 89855 35336 ↗</a></div>
-      <div className="footer-menu"><p className="eyebrow">ON THE LEAF</p><a href="#breakfast">Breakfast / Tiffin</a><a href="#lunch">Lunch / Afternoon</a></div>
+      <div className="footer-contact"><p className="eyebrow">CONTACT</p><a href="https://wa.me/917032866036" target="_blank" rel="noreferrer">WhatsApp&nbsp; +91 70328 66036 ↗</a></div>
+      <div className="footer-menu"><p className="eyebrow">ON THE LEAF</p><a href="#breakfast">Breakfast / Tiffin</a><a href="#lunch">Lunch / Afternoon / Dinner</a></div>
       <div className="footer-bottom"><span>HOTEL RAMBABU</span><span>MADE WITH WARMTH · AND A LITTLE BELLAM</span></div>
     </footer>
   </>;

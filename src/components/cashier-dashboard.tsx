@@ -25,7 +25,7 @@ export function CashierDashboard() {
   const [guestPin, setGuestPin] = useState("");
   const [orders, setOrders] = useState<Order[]>([]);
   const [filter, setFilter] = useState("ALL");
-  const preview = useMemo(() => Math.round((Number(bill) || 0) * (customer?.earn_percentage ?? 10) / 100), [bill, customer?.earn_percentage]);
+  const preview = useMemo(() => Math.round((Number(bill) || 0) * (customer?.earn_percentage ?? 5) / 100), [bill, customer?.earn_percentage]);
 
   const loadOrders = useCallback(async () => {
     const response = await fetch(`/api/cashier/orders?status=${filter}`, { cache: "no-store" });
@@ -130,7 +130,7 @@ export function CashierDashboard() {
         {customer && <div className="cashier-history"><h3>Recent activity</h3>{customer.history.length ? customer.history.slice(0, 6).map((entry) => <div className="cashier-history-row" key={entry.id}><span>{entry.type} · {entry.note || "Counter"}</span><strong className={entry.points_delta >= 0 ? "positive" : "negative"}>{entry.points_delta > 0 ? "+" : ""}{entry.points_delta}</strong></div>) : <p>No points activity yet.</p>}</div>}
       </div>
       <div className="cashier-actions-column">
-        <form className="cashier-panel points-action" onSubmit={(event) => void pointsAction("earn", event)}><p className="eyebrow">BILL ENTRY</p><h2>Add points</h2><label>Total bill amount<input type="number" min="1" step="1" value={bill} onChange={(event) => setBill(event.target.value)} placeholder="₹ 350" required /></label><div className="points-preview"><span>POINTS TO AWARD</span><strong>{preview}</strong><small>{customer?.earn_percentage ?? 10}% of bill · 1 point = ₹1</small></div><button className="button button-gold" disabled={!customer || busy}>Add points</button></form>
+        <form className="cashier-panel points-action" onSubmit={(event) => void pointsAction("earn", event)}><p className="eyebrow">BILL ENTRY</p><h2>Add points</h2><label>Total bill amount<input type="number" min="1" step="1" value={bill} onChange={(event) => setBill(event.target.value)} placeholder="₹ 350" required /></label><div className="points-preview"><span>POINTS TO AWARD</span><strong>{preview}</strong><small>{customer?.earn_percentage ?? 5}% of bill · 1 point = ₹1</small></div><button className="button button-gold" disabled={!customer || busy}>Add points</button></form>
         <form className="cashier-panel points-action redeem-action" onSubmit={(event) => void pointsAction("redeem", event)}><p className="eyebrow">IN-PERSON REDEMPTION</p><h2>Redeem points</h2><label>Points to redeem<input type="number" min="1" step="1" max={customer?.guest.points_balance ?? undefined} value={redeem} onChange={(event) => setRedeem(event.target.value)} placeholder="Points" required /></label><label>Customer’s 4-digit PIN<input type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={guestPin} onChange={(event) => setGuestPin(event.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="••••" required /></label><button className="button button-dark" disabled={!customer || busy}>Verify PIN &amp; redeem</button></form>
       </div>
     </section> : <section className="orders-workspace">

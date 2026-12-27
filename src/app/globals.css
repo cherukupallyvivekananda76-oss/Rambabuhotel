@@ -36,10 +36,9 @@ button { color: inherit; }
 
 .hero-section { background: var(--night); }
 .hero-photo { min-height: 592px; padding: 36px clamp(20px, 6.7vw, 96px); display: flex; align-items: stretch; }
-.hero-photo::before { content: ""; position: absolute; }
+.hero-photo::before { content: none; }
 .hero-photo { position: relative; }
-.hero-photo::after { content: ""; position: absolute; inset: 36px clamp(20px, 6.7vw, 96px); border-radius: 5px; background: linear-gradient(180deg, rgba(16,29,22,.18) 14%, rgba(16,29,22,.36) 47%, rgba(16,29,22,.93) 100%); pointer-events: none; }
-.hero-photo { background-image: url('/assets/hotel-verandah.png'); background-size: auto; }
+.hero-photo::after { content: none; }
 .hero-message { width: 100%; min-height: 520px; z-index: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 42px 40px 38px; border-radius: 5px; text-align: center; background: url('/assets/hotel-verandah.png') center 48% / cover no-repeat; overflow: hidden; }
 .hero-message::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(16,29,22,.15) 14%, rgba(16,29,22,.34) 47%, rgba(16,29,22,.93) 100%); }
 .hero-message .eyebrow { color: var(--gold); margin-bottom: 18px; }
@@ -388,3 +387,11 @@ button { color: inherit; }
   .cashier-header-actions button { min-height: 42px; padding: 0 8px; font-size: 9px; }
   .cashier-login { padding: 24px; }
 }
+.hero-message h1.telugu-hero-title { font-size: inherit; width: min(100%, 360px); }
+.telugu-hero-title img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 12px rgba(10, 18, 10, .65)); }
+.hero-message h1.telugu-hero-title { width: min(100%, 270px); }
+.hero-message h1.telugu-hero-title { gap: 0; position: relative; }
+.telugu-hero-title img.hero-portrait { width: 68%; position: relative; z-index: 0; margin-bottom: -12%; }
+.telugu-hero-title img.hero-lettering { width: 100%; position: relative; z-index: 1; }
+.hero-message > p.telugu-welcome { color: #ffe5b6; font-family: 'Nirmala UI', 'Noto Sans Telugu', sans-serif; text-shadow: 0 2px 6px #171509; }
+.ledger-portrait { display: block; width: 62px; height: 62px; object-fit: cover; object-position: center 35%; border-radius: 50%; border: 2px solid #b76943; margin: 0 auto 8px; }

@@ -101,7 +101,7 @@ export async function earnPoints(input: { phone: string; billAmount: number; not
     );
     if (!result.rows[0]) throw new LoyaltyError("Customer not found.", 404);
     const settings = await client.query<{ earn_percentage: string }>("SELECT earn_percentage FROM loyalty_settings WHERE id = 1");
-    const percentage = Number(settings.rows[0]?.earn_percentage ?? 10);
+    const percentage = Number(settings.rows[0]?.earn_percentage ?? 5);
     const points = calculateEarnedPoints(billAmount, percentage);
     if (points < 1) throw new LoyaltyError("This bill is too small to earn a point.", 400);
     const updated = await client.query<{ points_balance: number }>(

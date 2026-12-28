@@ -8,7 +8,7 @@ function DishCard({ name, price, description, image }: { name: string; price: nu
   return (
     <article className={`dish-card ${open ? "is-open" : ""}`}>
       <button className="dish-toggle" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} details for ${name}`}>
-        <img className="dish-image" src={image} alt={name} loading="lazy" />
+        <img className="dish-image" src={image} srcSet={`${image.replace(".webp", "-480.webp")} 480w, ${image} 800w`} sizes="(max-width: 600px) 46vw, (max-width: 1000px) 44vw, 24vw" alt={name} loading="lazy" decoding="async" />
         <span className="dish-copy">
           <span className="dish-name">{name}</span>
           <span className="dish-meta"><span>₹{price}</span><span>{open ? "Details −" : "Details +"}</span></span>
@@ -32,12 +32,12 @@ export function MenuSection() {
         <h2>The day, served on a leaf.</h2>
         <p>Tap a dish to expand its details right below it.</p>
       </div>
-      <MenuMeal id="breakfast" label="Breakfast / Tiffin Menu" sublabel="RAMBABU TIFFIN CENTER" items={menu.breakfast} active={active === "breakfast"} onChoose={() => goTo("breakfast")} onNext={() => goTo("lunch")} />
+      <MenuMeal id="breakfast" label="Breakfast Menu" sublabel="RAMBABU TIFFIN CENTER" items={menu.breakfast} active={active === "breakfast"} onChoose={() => goTo("breakfast")} onNext={() => goTo("lunch")} />
       <div className="meal-sequence">
         <span>MEAL 01 OF 02</span>
         <button className="button button-gold" onClick={() => goTo("lunch")}>Next: Lunch / Dinner →</button>
       </div>
-      <MenuMeal id="lunch" label="Lunch / Afternoon / Dinner Menu" sublabel="AFTERNOON / DINNER SERVICE" items={menu.lunch} active={active === "lunch"} onChoose={() => goTo("breakfast")} onNext={() => goTo("lunch")} />
+      <MenuMeal id="lunch" label="Lunch / Dinner Menu" sublabel="LUNCH / DINNER SERVICE" items={menu.lunch} active={active === "lunch"} onChoose={() => goTo("breakfast")} onNext={() => goTo("lunch")} />
       <div className="meal-sequence meal-sequence-end">
         <span>MEAL 02 OF 02</span>
         <a className="button button-gold" href="#collector-card">Get a rewards card ↓</a>

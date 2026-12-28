@@ -35,7 +35,10 @@ export default function HomePage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd).replace(/</g, "\\u003c") }} />
     <header className="site-header">
-      <a className="brand-lockup" href="#top" aria-label="Hotel Rambabu home"><span>HOTEL</span><strong>RAMBABU</strong></a>
+      <a className="brand-lockup" href="#top" aria-label="Hotel Rambabu home">
+        <img className="brand-sticker" src="/assets/rambabu-thumbs-up.webp" alt="" width={531} height={515} />
+        <span className="brand-wordmark"><small>HOTEL</small><strong>RAMBABU</strong></span>
+      </a>
       <nav aria-label="Main navigation"><a href="#menu">The leaf menu</a><a className="nav-card" href="#collector-card">Rewards card ↗</a></nav>
     </header>
     <main id="top">
@@ -60,17 +63,26 @@ export default function HomePage() {
           <h2>Points for every<br />visit.</h2>
           <p>Earn points on your bill and redeem them in person at the counter.</p>
           <div className="card-preview rewards-preview" aria-label="Hotel Rambabu rewards card preview">
-            <div className="preview-heading"><div><small>HOTEL</small><strong>RAMBABU</strong></div><span>✦&nbsp; REWARDS CARD</span></div>
-            <div className="preview-points"><span>YOUR POINTS</span><strong>₹1 = 1 POINT</strong></div>
+            <div className="preview-content">
+              <div className="preview-heading"><div><small>HOTEL</small><strong>RAMBABU</strong></div><span>✦&nbsp; REWARDS CARD</span></div>
+              <div className="preview-points"><span>YOUR POINTS</span><strong>₹1 = 1 POINT</strong></div>
+            </div>
+            <img className="preview-sticker" src="/assets/rambabu-rewards-sticker.webp" alt="" width={640} height={620} loading="lazy" />
           </div>
         </div>
         <CardForms />
       </section>
     </main>
     <footer className="site-footer">
-      <div className="footer-brand"><span>HOTEL</span><strong>RAMBABU</strong><p>South Indian village kitchen<br />Dine-in &amp; takeaway</p></div>
+      <div className="footer-brand">
+        <a className="footer-brand-lockup" href="#top" aria-label="Hotel Rambabu home">
+          <img className="brand-sticker" src="/assets/rambabu-thumbs-up.webp" alt="" width={531} height={515} />
+          <span className="brand-wordmark"><small>HOTEL</small><strong>RAMBABU</strong></span>
+        </a>
+        <p>South Indian village kitchen<br />Dine-in &amp; takeaway</p>
+      </div>
       <div className="footer-contact"><p className="eyebrow">CONTACT</p><a href="https://wa.me/917032866036" target="_blank" rel="noreferrer">WhatsApp&nbsp; +91 70328 66036 ↗</a></div>
-      <div className="footer-menu"><p className="eyebrow">ON THE LEAF</p><a href="#breakfast">Breakfast / Tiffin</a><a href="#lunch">Lunch / Afternoon / Dinner</a></div>
+      <div className="footer-menu"><p className="eyebrow">ON THE LEAF</p><a href="#breakfast">Breakfast Menu</a><a href="#lunch">Lunch / Dinner Menu</a></div>
       <div className="footer-bottom"><span>HOTEL RAMBABU</span><span>MADE WITH WARMTH · AND A LITTLE BELLAM</span></div>
     </footer>
   </>;

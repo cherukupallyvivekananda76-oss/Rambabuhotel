@@ -27,7 +27,12 @@ button { color: inherit; }
 
 .site-header { height: 86px; padding: 0 clamp(20px, 6.7vw, 96px); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,241,219,.16); background: var(--night); }
 .brand-lockup, .footer-brand { display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
-.brand-lockup span, .footer-brand span { color: var(--gold); font: 500 8px/1.4 var(--sans); letter-spacing: 2.08px; }
+.brand-lockup, .footer-brand-lockup { flex-direction: row; align-items: center; gap: 9px; }
+.footer-brand-lockup, .brand-wordmark { display: flex; }
+.brand-wordmark { flex-direction: column; align-items: flex-start; }
+.brand-sticker { width: 48px; height: 46px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.brand-wordmark small { color: var(--gold); font: 500 8px/1.4 var(--sans); letter-spacing: 2.08px; }
+.footer-brand-lockup .brand-sticker { width: 60px; height: 57px; }
 .brand-lockup strong, .footer-brand strong { color: var(--cream); font: 500 23px/.95 var(--serif); letter-spacing: .78px; }
 .site-header nav { display: flex; align-items: center; gap: 22px; font-size: 12px; }
 .site-header nav a { color: #ead9bb; transition: color .18s ease; }
@@ -39,7 +44,7 @@ button { color: inherit; }
 .hero-photo::before { content: none; }
 .hero-photo { position: relative; }
 .hero-photo::after { content: none; }
-.hero-message { width: 100%; min-height: 520px; z-index: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 42px 40px 38px; border-radius: 5px; text-align: center; background: url('/assets/hotel-verandah.png') center 48% / cover no-repeat; overflow: hidden; }
+.hero-message { width: 100%; min-height: 520px; z-index: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 42px 40px 38px; border-radius: 5px; text-align: center; background: url('/assets/hotel-verandah.webp') center 48% / cover no-repeat; overflow: hidden; }
 .hero-message::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(16,29,22,.15) 14%, rgba(16,29,22,.34) 47%, rgba(16,29,22,.93) 100%); }
 .hero-message .eyebrow { color: var(--gold); margin-bottom: 18px; }
 .eyebrow { margin: 0; color: var(--gold); font: 600 10px/1.4 var(--sans); letter-spacing: 1.6px; }
@@ -187,7 +192,13 @@ button { color: inherit; }
 .points-preview small { color: #75533e; font-size: 10px; }
 .form-notice { margin: 0; color: #315d3b; font-size: 12px; line-height: 1.45; }
 .optional-label { color: #98725c; font-weight: 400; }
-.rewards-preview { min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; }
+.rewards-preview { min-height: 112px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(90px, 13vw, 150px); align-items: center; gap: 14px; }
+.preview-content { min-width: 0; }
+.preview-content .preview-heading, .preview-content .preview-points { gap: 8px; flex-wrap: wrap; }
+.preview-sticker { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
+@media (max-width: 420px) {
+  .rewards-preview { grid-template-columns: minmax(0, 1fr) 72px; gap: 8px; }
+}
 .preview-points { display: flex; align-items: baseline; justify-content: space-between; margin-top: 16px; color: #f7e6c7; }
 .preview-points span { color: var(--gold); font-size: 8px; letter-spacing: 1.5px; }
 .preview-points strong { font: 500 17px/1 var(--serif); }
@@ -317,6 +328,8 @@ button { color: inherit; }
   html { scroll-padding-top: 76px; }
   .site-header { height: 76px; padding: 0 16px; }
   .brand-lockup strong { font-size: 18px; }
+  .brand-lockup { gap: 5px; }
+  .brand-lockup .brand-sticker { width: 35px; height: 34px; }
   .site-header nav { gap: 7px; font-size: 10px; }
   .site-header nav a:first-child { padding: 10px; border: 1px solid #4d5039; border-radius: 4px; }
   .site-header .nav-card { padding: 10px; }
